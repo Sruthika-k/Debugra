@@ -12,6 +12,7 @@ import toast from 'react-hot-toast';
 import './LandingPage.css';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
+import BackToTop from '../BackToTop';
 
 // ─── Inline SVG Icons ─────────────────────────────────────────────────────────
 const IconBolt = () => (
@@ -370,12 +371,7 @@ export default function LandingPage() {
     };
   }, []);
 
-  // Back-to-top visibility — show after scrolling 400 px
-  useEffect(() => {
-    const onScroll = () => setShowBackToTop(window.scrollY > 400);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+
 
   // Reset confirm-password state whenever the user toggles login ↔ sign-up
   useEffect(() => {
@@ -406,7 +402,6 @@ export default function LandingPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [showBackToTop, setShowBackToTop] = useState(false);
 
   const handleGoogle = async () => {
     try {
@@ -1057,26 +1052,7 @@ export default function LandingPage() {
       </section>
 
       {/* ===== BACK TO TOP ===== */}
-      {showBackToTop && (
-        <button
-          className="back-to-top-btn"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Back to top"
-          title="Scroll back to top"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          >
-            <polyline points="18 15 12 9 6 15" />
-          </svg>
-        </button>
-      )}
+      <BackToTop />
 
       {/* ===== LOGIN MODAL ===== */}
       {showLogin && (

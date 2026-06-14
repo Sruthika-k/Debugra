@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import './LandingPage.css';
 import AuthModal from '../Auth/AuthModal';
+import BackToTop from '../BackToTop';
 
 export default function ContributorsPage() {
   const navigate = useNavigate();
@@ -244,6 +245,7 @@ export default function ContributorsPage() {
           }}
         />
       )}
+      <BackToTop />
     </div>
   );
 }
